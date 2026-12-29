@@ -2,6 +2,16 @@
 
 Plateforme interactive pour comprendre les exercices 01 à 100 : cours détaillé, quiz corrigé, code à écrire et suivi de progression. Aucune installation n'est nécessaire en dehors de Node.js, et tout fonctionne hors ligne.
 
+> Conçu et développé par **Marcel ALLE** · [Portfolio](https://marcelalle.is-a.dev)
+
+## Ce que le projet montre
+
+- **Compilation dans le navigateur** : le compilateur TypeScript 5.9 tourne dans un Web Worker, en mode strict, et des tests automatiques valident le code de l'apprenant ; les erreurs sont expliquées en français.
+- **Hors ligne** : un Service Worker met en cache cours, quiz, éditeur et compilateur ; la plateforme s'installe comme une application (PWA).
+- **Comptes** : authentification Supabase, données protégées par des règles d'accès au niveau des lignes (RLS) définies dans `supabase/migrations/` ; seule la clé publique figure dans le code.
+- **Contenus vérifiés** : `npm run verifier` contrôle que chaque ligne de code est expliquée, que chaque solution réussit et que chaque code de départ échoue.
+- **Sans framework** : JavaScript en modules natifs, sans étape de build.
+
 **Version en ligne :** https://marcelalle-dev.github.io/plateforme-typescript/
 
 ## Lancer la plateforme
@@ -78,3 +88,11 @@ Ce blocage s'exécute dans le navigateur : il arrête un visiteur ordinaire, mai
 | `js/ts-core.js`, `js/ts-worker.js`, `js/verificateur.js` | compilation et exécution du code de l'apprenant |
 | `vendor/` | TypeScript 5.9 et polices, pour fonctionner hors ligne |
 | `outils/` | génération des sources et vérification des contenus |
+
+## Licence
+
+Code sous licence MIT : voir [LICENSE](LICENSE). Les 100 exercices, leurs cours et leurs quiz ont été écrits pour ce projet par Marcel ALLE, avec l'aide d'un assistant de programmation IA crédité comme co-auteur des commits.
+
+## Summary in English
+
+An offline-first learning platform for 100 TypeScript exercises, each with a step-by-step lesson, a graded quiz and a coding exercise checked by the real TypeScript compiler running in a Web Worker. Built with plain JavaScript modules and no build step, it installs as a PWA, works fully offline through a Service Worker, and syncs progress to Supabase accounts protected by row-level security. A verification script checks that every solution passes and every starter code fails.
